@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOF° brand koncept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: modna hiša za humanoide, glasna, a natančna kot krojaški tech pack
+   IDEA krojaški tech pack + obešanka (hang tag): vsak kos je opisan s sklepi, stopinjami, materiali
+   PICTURE G1 v bomberju kolekcije, z loki gibanja na sklepih in kotirami kot na krojni risbi
+   COLOUR polje "joint orange" #ff5b1f, ogljik #121212, bela; podpora lila podloga #c9bdff
+   TYPE Archivo široki 125 / 900 za znamko, Archivo za besedilo
+   LAYOUT velik napis čez vso širino, pod njim besedilo levo + figura desno; na telefonu napis, figura, besedilo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#121212,#f4f2ee);--mut:light-dark(#5a5a5a,#a9a6a0);--line:light-dark(#e2dfd9,#2c2c2c);--or:#ff5b1f;--li:#c9bdff;--card:light-dark(#f6f4f0,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:125%;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:18px}
+h3{font-size:20px;font-stretch:112%;font-weight:800}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:clamp(17px,1.6vw,20px)}
+.hero{background:var(--or);color:#121212}
+.word{font-size:clamp(96px,22vw,300px);font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.05em;margin:0;display:flex;align-items:flex-start}
+.word sup{font-size:.42em;line-height:1;margin-left:.02em;font-weight:800}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);margin-top:clamp(16px,3vw,32px);align-items:end}
+.hg .copy{padding-bottom:12px}
+.tagl{font-size:clamp(26px,3.2vw,40px);font-stretch:118%;font-weight:800;line-height:1.05;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-top:22px;border-top:3px solid #121212;padding-top:14px}
+.stats b{display:block;font-size:clamp(28px,3vw,38px);font-stretch:125%;font-weight:900;line-height:1;white-space:nowrap}
+.stats span{font-size:14px}
+.fig{position:relative;min-height:540px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-weight:600;font-size:15px;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;flex:none}
+.nav a:hover{color:var(--or)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lg{background:var(--card);border-radius:6px;aspect-ratio:1;display:grid;place-items:center;padding:16px;position:relative}
+.lg svg{width:100%;height:100%}
+.lg small{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--mut)}
+.lg.o{background:var(--or)}
+.lg.k{background:#121212}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.tag{background:var(--card);border-radius:4px 4px 18px 18px;padding:46px 20px 20px;position:relative;border-top:10px solid var(--c,var(--or))}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.tag .j{font-size:14px;color:var(--mut);margin-bottom:4px}
+.tag h3{margin-bottom:8px}
+.tag p{font-size:15px;margin-bottom:10px}
+.tag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:10px}
+.tag dt{color:var(--mut)}
+.tag dd{margin:0}
+.tag .pr{font-stretch:125%;font-weight:900;font-size:22px;margin-top:12px;white-space:nowrap}
+.dark{background:#121212;color:#f4f2ee}
+.dark .mut{color:#a9a6a0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px}
+.st{border-top:3px solid var(--or);padding:14px 16px 0 0}
+.st b{display:block;font-stretch:125%;font-weight:900;font-size:19px;margin-bottom:6px}
+.st span{font-size:15px;color:#cfccc6}
+.pinch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:6px;padding:16px}
+.pc b{display:block;margin-bottom:4px;font-size:17px}
+.pc span{font-size:15px;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.steps .w{font-stretch:125%;font-weight:900;font-size:20px;white-space:nowrap;color:var(--or)}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:15px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mc{background:var(--li);color:#121212;border-radius:6px;padding:20px}
+.mc:nth-child(2){background:var(--or)}
+.mc:nth-child(3){background:#121212;color:#f4f2ee;box-shadow:inset 0 0 0 1px #333}
+.mc b{display:block;font-stretch:125%;font-weight:900;font-size:22px;line-height:1.1;margin-bottom:8px}
+.mc p{font-size:15px}
+.mc .n{font-stretch:125%;font-weight:900;font-size:clamp(26px,3vw,34px);white-space:nowrap}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw div{height:130px;border-radius:6px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:600}
+.spec{font-stretch:125%;font-weight:900;font-size:clamp(40px,7vw,88px);line-height:.95;letter-spacing:-.04em;margin:18px 0 6px}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.voice div{border-left:3px solid var(--or);padding:4px 0 4px 12px;font-size:15px}
+.voice .no{border-color:var(--line);color:var(--mut);text-decoration:line-through}
+.next{background:var(--or);color:#121212}
+.next ol{margin:0;padding-left:1.2em;font-size:17px}
+.next li{margin-bottom:10px;max-width:70ch}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+@media(max-width:900px){.hg,.two{grid-template-columns:minmax(0,1fr)}.hg .fig{order:-1}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.money{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:440px}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.voice{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.arc{stroke-dasharray:4 6;animation:spin 6s linear infinite}@keyframes spin{to{stroke-dashoffset:-100}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <h1 class="word">DOF<sup>°</sup></h1>
+  <div class="hg">
+   <div class="copy">
+    <p class="tagl">Degrees of Fashion. Oblačila za stroje, ki se premikajo kot ljudje.</p>
+    <p class="lead">Prva linija je <b>Line 23</b>, krojena za Unitree G1 in njegovih 23 prostostnih stopenj. Vsak kos je narejen okoli sklepa, ne okoli telesa: ne zatakne se, ne pregreje motorja in ne zakrije senzorjev.</p>
+    <p>Prva modela sta že v hiši: Jože in Tonka.</p>
+    <div class="stats">
+     <div><b>23</b><span>sklepov, ki jih krojimo</span></div>
+     <div><b>132 cm</b><span>višina G1</span></div>
+     <div><b>6</b><span>kosov v Line 23</span></div>
+    </div>
+   </div>
+   <div class="fig" aria-label="G1 v bomberju DOF Pitch, z loki gibanja na sklepih"><svg id="g1"></svg></div>
+  </div>
+ </div>
+</header>
+
+<nav class="band in" style="padding-block:0">
+ <div class="nav scroll"><a href="#ime">Ime in logo</a><a href="#kolekcija">Line 23</a><a href="#persona">Obleka = persona</a><a href="#izdelava">Kako to sešijemo</a><a href="#posel">Posel</a><a href="#podoba">Podoba</a><a href="#naprej">Naslednji koraki</a></div>
+</nav>
+
+<section class="band" id="ime">
+ <div class="in two">
+  <div>
+   <h2>Ime je tehnični izraz, ki ga vsak robotik prebere dvakrat</h2>
+   <p class="lead">DOF pomeni <i>degrees of freedom</i>, prostostne stopnje. Pri nas pomeni <i>degrees of fashion</i>. Inženir se nasmehne, modni urednik dobi kratko, glasno znamko.</p>
+   <p>Znak stopinj ° je hkrati logotip, sklep in obešanka. Krog je sklep, odprti lok je obseg gibanja. Ko robot obleče DOF, se lok zapre.</p>
+   <p>Linije se imenujejo po številu sklepov modela: <b>Line 23</b> za G1, <b>Line 43</b> za G1 EDU z rokami, kasneje <b>Line 28</b> za kolesne humanoide. Kosi nosijo ime sklepa, ki ga oblačijo: Pitch, Yaw, Roll.</p>
+  </div>
+  <div class="logos" id="logos"></div>
+ </div>
+</section>
+
+<section class="band" id="kolekcija" style="background:var(--card)">
+ <div class="in">
+  <h2>Line 23: šest kosov za G1, vsak rešuje en sklep</h2>
+  <p class="lead" style="margin-bottom:28px">Prva kapsula. Cene so okvirne, za en kos v mali seriji, brez DDV.</p>
+  <div class="tags" id="tags"></div>
+ </div>
+</section>
+
+<section class="band dark" id="persona">
+ <div class="in two">
+  <div>
+   <h2>Obleka je ključ do osebnosti</h2>
+   <p class="lead">To je del, ki ga nima nihče. V vsak kos zašijemo NFC značko. Robot jo prebere ob oblačenju in ve, kaj nosi.</p>
+   <p class="mut">Smoking preklopi Jožeta v uradni ton in vikanje. Trenirka v šport in šale. Uniforma stranke naloži njeno bazo znanja, pozdrav in barve na zaslonu. Ena koda, ena značka, nova vloga v desetih sekundah.</p>
+   <p class="mut">Za nas to pomeni, da oblačilo ni dodatek, ampak del naročnine: kdor kupi uniformo, kupi tudi persono.</p>
+  </div>
+  <div class="fig" style="min-height:360px"><svg id="nfc"></svg></div>
+ </div>
+ <div class="in flow">
+  <div class="st"><b>Obleče</b><span>Ekipa obleče robota, značka sedi v podlogi na prsih.</span></div>
+  <div class="st"><b>Prebere</b><span>Čitalnik v trupu prebere ID kosa.</span></div>
+  <div class="st"><b>Preklopi</b><span>Glasovni sloj naloži persono, ton in znanje.</span></div>
+  <div class="st"><b>Nastopi</b><span>Robot se predstavi v novi vlogi. Slečeš, se vrne v privzeto.</span></div>
+ </div>
+</section>
+
+<section class="band" id="izdelava">
+ <div class="in">
+  <h2>Kako to sploh sešijemo</h2>
+  <p class="lead" style="margin-bottom:24px">Krojenje za robota je obratno kot za človeka. Telo je natančno znano do milimetra, ampak se ne poti, ne potrpi in ne pove, da ga žuli. Šest pravil, ki jih kroj ne sme prekršiti:</p>
+  <div class="pinch" id="pinch"></div>
+ </div>
+ <div class="in two" style="margin-top:clamp(28px,4vw,48px)">
+  <div>
+   <h3 style="font-size:24px;margin-bottom:10px">Od modela do serije v šestih tednih</h3>
+   <p>Ne rabimo skenerja. Unitree objavi 3D modele G1 (URDF in mreže), iz njih naredimo digitalno lutko, kroj rišemo v CLO3D in ga preizkusimo v simulaciji gibanja, preden se sploh dotaknemo blaga.</p>
+   <p>Šivilja in 3D tiskalnik zadoščata za prvo serijo. TPU deli (ščitniki, nakit, podplati) gredo skozi naš tiskalnik, tekstil k lokalni delavnici.</p>
+  </div>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="band" id="posel" style="background:var(--card)">
+ <div class="in">
+  <h2>Kje je denar: trije tokovi, prvi je že pred vrati</h2>
+  <div class="money">
+   <div class="mc"><b>Uniforme za robote strank</b><p>Vsak robot, ki ga postavimo pri stranki, lahko nosi njeno uniformo in njeno persono. Robot v trgovini v barvah trgovine je oglas, ki hodi.</p><div class="n">od 900 €</div><p>komplet kroj + 2 kosa + persona</p></div>
+   <div class="mc"><b>Garderoba za nastope</b><p>Jože in Tonka dobita omaro: smoking za gala, trenirka za sejme, Fall Collection za oder. Sponzor dobi površino na robotu.</p><div class="n">+150–400 €</div><p>na dogodek, kot doplačilo k najemu</p></div>
+   <div class="mc"><b>Twin drop za ljudi</b><p>Isti bomber v človeški velikosti, omejena serija. Kdor ga kupi, je oblečen kot Jože. Merch, ki ima zgodbo, in vstopnica v skupnost.</p><div class="n">100 kosov</div><p>na drop, številčeni</p></div>
+  </div>
+  <p class="note">Številke so okvirne ocene za razmislek, ne kalkulacija.</p>
+ </div>
+</section>
+
+<section class="band" id="podoba">
+ <div class="in two">
+  <div>
+   <h2>Podoba: oranžna kot opozorilna nalepka, rezana kot tech pack</h2>
+   <p>Ena barva nosi vse: <b>joint orange</b>, barva, ki jo industrija uporablja za gibljive dele in nevarna mesta. Pri nas pomeni: tukaj se premika. Ogljik in bela sta podlaga, lila je barva podloge, ki se vidi samo, ko se rokav upogne.</p>
+   <div class="sw">
+    <div style="background:#ff5b1f;color:#121212">Joint orange<br>#FF5B1F</div>
+    <div style="background:#121212;color:#f4f2ee;box-shadow:inset 0 0 0 1px #333">Carbon<br>#121212</div>
+    <div style="background:#ffffff;color:#121212;box-shadow:inset 0 0 0 1px #e2dfd9">Chassis white<br>#FFFFFF</div>
+    <div style="background:#c9bdff;color:#121212">Lining lilac<br>#C9BDFF</div>
+   </div>
+  </div>
+  <div>
+   <div class="spec">Archivo<br>Expanded 900</div>
+   <p style="color:var(--mut)">Ena družina, dve širini. Široka in težka za imena kosov in drope, navadna za besedilo. Vse kote in stopinje pišemo s pravim znakom °.</p>
+   <h3 style="margin-top:22px">Kako govorimo</h3>
+   <div class="voice">
+    <div>Fall Collection. Narejena za padce.</div>
+    <div class="no">Revolucija v robotski modi</div>
+    <div>Pitch. 154° gibanja, 0 zatikanja.</div>
+    <div class="no">Futuristični dizajn prihodnosti</div>
+    <div>Drop 001. Tudi Jože ga ima.</div>
+    <div class="no">Robot, ki se počuti lepega</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band next" id="naprej">
+ <div class="in two">
+  <div>
+   <h2>Kako začnemo, ne da bi kaj stalo</h2>
+   <p class="lead">En kos, en robot, ena fotografija. Če fotografija deluje, gremo naprej.</p>
+  </div>
+  <ol>
+   <li><b>Pitch vest za Jožeta.</b> Prenesemo G1 mreže, šivilja sešije telovnik iz mreže z odprtinami nad motorji. Strošek je blago in nekaj ur šivanja.</li>
+   <li><b>Test gibanja.</b> Plesna rutina, hoja, vstajanje po padcu, termokamera na motorjih pred in po. Če je razlika pod nekaj stopinjami, kroj drži.</li>
+   <li><b>Fotografiranje in en objavljen post.</b> Jože v Pitchu, oranžno ozadje, napis DOF°. Merimo odziv, ne lajkov za foro, ampak koliko ljudi vpraša, kje se to dobi.</li>
+   <li><b>Ime zaščitimo, preden ga pokažemo.</b> Preverimo domeno in EUIPO za DOF v razredu 25 (oblačila) in 9.</li>
+  </ol>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pieces=[
+ {n:'Pitch',j:'Rame in trup',c:'#ff5b1f',d:'Bomber iz dvojne 3D mreže. Nad vsakim motorjem odprt panel, da toplota gre ven. Rokav je razrezan po osi rame, zato se ne zvija.',m:'3D spacer mesh, ripstop',f:'ježek po hrbtu, baterija dosegljiva',p:'480 €'},
+ {n:'Yaw',j:'Pas, ±155°',c:'#c9bdff',d:'Smoking telovnik za gala dogodke. Pas je ločen obroč, ki se z robotom vrti, zato se suknjič pri obratu ne naguba.',m:'volna s 4-smernim raztezom',f:'pritiskači, brez magnetov',p:'620 €'},
+ {n:'Roll',j:'Boki in kolena',c:'#121212',d:'Trenirka za sejme. Hlače se končajo nad kolenom in nadaljujejo pod njim, vmes je kolenski sklep prost. Nič se ne more ujeti.',m:'neopren, elastan',f:'zanke okoli stegna',p:'390 €'},
+ {n:'Fall Collection',j:'Vse, kar pade',c:'#ff5b1f',d:'Prešit komplet z vstavki iz TPU satja na hrbtu, bokih in ramah. Narejen za padce na odru in demo vstajanja. Ime je šala, zaščita ni.',m:'TPU satje, cordura',f:'vstavki izmenljivi',p:'740 €'},
+ {n:'Halo',j:'Glava, LiDAR',c:'#c9bdff',d:'Kapa z odprtim temenom in izrezom za kamero. Senzorji vidijo vse, robot pa ima končno pričesko.',m:'pleten akril, TPU obroč',f:'nasede na obod glave',p:'90 €'},
+ {n:'Ground Truth',j:'Stopala',c:'#121212',d:'Superge za G1. Silikonski podplat se nasadi na stopalo, zgornji del je tekstil v barvi kompleta. Boljši oprijem na gladkih tleh trgovin.',m:'silikon shore 60A, mreža',f:'zateg z vrvico',p:'160 €'}
+];
+$('tags').innerHTML=pieces.map(x=>`<article class="tag" style="--c:${x.c}"><div class="j">${x.j}</div><h3>${x.n}</h3><p>${x.d}</p><dl><dt>Material</dt><dd>${x.m}</dd><dt>Zapenjanje</dt><dd>${x.f}</dd></dl><div class="pr">${x.p}</div></article>`).join('');
+
+const pinch=[
+ ['Sklepi so škarje','Kolena, komolci in boki stisnejo vse, kar je vmes. Tam blaga ni, kroj se prekine.'],
+ ['Motorji se grejejo','Nad vsakim aktuatorjem mreža ali odprtina. Vsak kos testiramo s termokamero.'],
+ ['Senzorji ostanejo goli','LiDAR na temenu in kamera v obrazu nikoli pod blagom. Tudi ne pod obrobo kape.'],
+ ['Brez magnetov na trupu','V trupu je IMU, ki drži ravnotežje. Zapenjamo z ježkom in pritiskači.'],
+ ['Baterija v 10 sekundah','Menjava baterije mora iti brez slačenja. Hrbet ima zadrgo ali ježek točno tam.'],
+ ['Teža šteje','Vsak kilogram gre na motorje in na čas baterije. Cilj je cel komplet pod 800 g.']
+];
+$('pinch').innerHTML=pinch.map(p=>`<div class="pc"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+
+const steps=[
+ ['1. teden','Digitalna lutka','G1 mreže iz URDF v CLO3D, postavimo sklepe in njihove obsege.'],
+ ['2. teden','Kroj in simulacija','Krojne pole, simulacija hoje in počepa, popravki na mestih stiska.'],
+ ['3. teden','Prvi prototip','Šivilja + 3D tisk TPU delov. En kos, en robot.'],
+ ['4. teden','Mučilnica','Ples, hoja, padec, vstajanje. Termokamera, pregled šivov, tehtanje.'],
+ ['5. teden','Popravki','Druga različica kroja, NFC značka v podlogo, test persone.'],
+ ['6. teden','Mala serija','Pet kompletov, fotografiranje, prvi drop.']
+];
+$('steps').innerHTML=steps.map(s=>`<li><span class="w">${s[0]}</span><div><b>${s[1]}</b><span>${s[2]}</span></div></li>`).join('');
+
+/* logotipi */
+const mark=(fg,ring)=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="${fg}" stroke-width="12"/><path d="M50 20 A30 30 0 0 1 80 50" fill="none" stroke="${ring}" stroke-width="12" stroke-linecap="butt"/></svg>`;
+const word=(fg,acc)=>`<svg viewBox="0 0 200 100"><text x="8" y="72" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="64" letter-spacing="-3" fill="${fg}">DOF</text><circle cx="180" cy="32" r="9" fill="none" stroke="${acc}" stroke-width="5"/></svg>`;
+const tagSvg=`<svg viewBox="0 0 100 140"><path d="M20 10 H80 L90 26 V130 H10 V26 Z" fill="#ff5b1f"/><circle cx="50" cy="26" r="6" fill="#121212"/><text x="50" y="74" text-anchor="middle" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="26" fill="#121212">DOF°</text><text x="50" y="96" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="10" fill="#121212">LINE 23</text><text x="50" y="112" text-anchor="middle" font-family="Archivo" font-size="9" fill="#121212">Pitch · G1</text></svg>`;
+$('logos').innerHTML=
+ `<div class="lg">${word('currentColor','#ff5b1f')}<small>Znak</small></div>`+
+ `<div class="lg o">${mark('#121212','#ffffff')}<small style="color:#121212">Sklep</small></div>`+
+ `<div class="lg k">${word('#f4f2ee','#ff5b1f')}<small style="color:#a9a6a0">Na temnem</small></div>`+
+ `<div class="lg">${mark('currentColor','#ff5b1f')}<small>Ikona</small></div>`+
+ `<div class="lg" style="background:#c9bdff">${tagSvg}<small style="color:#121212">Obešanka</small></div>`+
+ `<div class="lg k">${mark('#ff5b1f','#c9bdff')}<small style="color:#a9a6a0">Podloga</small></div>`;
+
+/* G1 figura */
+const g=$('g1');
+const drawG1=()=>{
+ const W=g.clientWidth,H=g.clientHeight;
+ const s=Math.min(W/400,H/600),ox=(W-400*s)/2,oy=H-600*s;
+ const lab=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'start'}" font-size="${14/s}" font-weight="700" fill="#121212" style="paint-order:stroke;stroke:#ff5b1f;stroke-width:${5/s}px">${t}</text>`;
+ const small=W<520;
+ g.innerHTML=`<defs>
+  <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#2a2a2a"/><circle cx="4" cy="4" r="2" fill="#121212"/></pattern>
+  <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#d9d6d0"/><stop offset="1" stop-color="#9c9993"/></linearGradient>
+  <linearGradient id="jk" x1="0" x2="1"><stop offset="0" stop-color="#1f1f1f"/><stop offset="1" stop-color="#121212"/></linearGradient>
+ </defs>
+ <g transform="translate(${ox},${oy}) scale(${s})">
+  <ellipse cx="200" cy="588" rx="120" ry="10" fill="#121212" opacity=".18"/>
+  <!-- noge -->
+  <g fill="url(#metal)">
+   <rect x="150" y="330" width="40" height="110" rx="14"/><rect x="212" y="330" width="40" height="110" rx="14"/>
+   <rect x="148" y="448" width="36" height="110" rx="12" transform="rotate(4 166 448)"/><rect x="218" y="448" width="36" height="110" rx="12" transform="rotate(-4 236 448)"/>
+  </g>
+  <circle cx="170" cy="444" r="17" fill="#3a3a3a"/><circle cx="232" cy="444" r="17" fill="#3a3a3a"/>
+  <circle cx="170" cy="444" r="7" fill="#ff5b1f"/><circle cx="232" cy="444" r="7" fill="#ff5b1f"/>
+  <!-- hlače Roll do kolen -->
+  <path d="M142 318 H260 L256 418 H214 L203 350 L198 350 L188 418 H146 Z" fill="#121212"/>
+  <path d="M146 410 H188 M214 410 H256" stroke="#c9bdff" stroke-width="6"/>
+  <!-- superge -->
+  <path d="M132 560 Q134 544 158 544 H182 Q196 546 196 566 V574 H132 Z" fill="#121212"/><rect x="128" y="572" width="72" height="12" rx="6" fill="#fff"/>
+  <path d="M206 560 Q208 544 232 544 H256 Q270 546 270 566 V574 H206 Z" fill="#121212"/><rect x="202" y="572" width="72" height="12" rx="6" fill="#fff"/>
+  <!-- roke -->
+  <g fill="url(#metal)">
+   <rect x="86" y="236" width="30" height="96" rx="12" transform="rotate(14 101 236)"/>
+   <rect x="286" y="236" width="30" height="96" rx="12" transform="rotate(-24 301 236)"/>
+   <circle cx="80" cy="338" r="13"/><circle cx="342" cy="318" r="13"/>
+  </g>
+  <!-- bomber Pitch -->
+  <path d="M138 150 Q200 132 262 150 L300 176 L316 250 L284 258 L272 214 L266 322 H134 L128 214 L116 258 L84 250 L100 176 Z" fill="url(#jk)"/>
+  <path d="M150 180 H182 V280 H150 Z M218 180 H250 V280 H218 Z" fill="url(#mesh)"/>
+  <path d="M200 150 V320" stroke="#ff5b1f" stroke-width="4"/>
+  <rect x="134" y="306" width="132" height="16" fill="#ff5b1f"/>
+  <path d="M84 250 L116 258 M316 250 L284 258" stroke="#ff5b1f" stroke-width="8"/>
+  <path d="M172 146 Q200 166 228 146" fill="none" stroke="#ff5b1f" stroke-width="10"/>
+  <text x="235" y="205" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="13" fill="#ff5b1f">DOF°</text>
+  <!-- vrat in glava -->
+  <rect x="186" y="118" width="28" height="26" fill="#3a3a3a"/>
+  <rect x="160" y="40" width="80" height="86" rx="34" fill="url(#metal)"/>
+  <rect x="168" y="66" width="64" height="34" rx="16" fill="#121212"/>
+  <circle cx="186" cy="83" r="4" fill="#c9bdff"/><circle cx="214" cy="83" r="4" fill="#c9bdff"/>
+  <rect x="182" y="28" width="36" height="16" rx="6" fill="#3a3a3a"/>
+  <!-- loki gibanja -->
+  <g fill="none" stroke="#121212" stroke-width="2.5">
+   <path class="arc" d="M200 22 m-46 0 a46 46 0 0 1 92 0"/>
+   <path class="arc" d="M232 444 m0 -44 a44 44 0 1 1 -38 66"/>
+   <path class="arc" d="M200 300 m-96 12 a100 24 0 1 0 192 0"/>
+   <path class="arc" d="M80 200 a40 40 0 0 0 -2 76"/>
+  </g>
+  ${lab(250,20,small?'LiDAR prost':'LiDAR: nikoli pokrit')}
+  ${lab(282,454,small?'koleno':'koleno 0–165°')}
+  ${lab(300,336,small?'pas':'pas ±155°')}
+ </g>`;
+};
+const ro=new ResizeObserver(drawG1);ro.observe(g);
+
+/* NFC diagram */
+const nf=$('nfc');
+const drawN=()=>{
+ const W=nf.clientWidth,H=nf.clientHeight,cx=W/2,r=Math.min(W,H)*0.3;
+ const items=[['Smoking','uradno, vikanje'],['Trenirka','šport, šale'],['Uniforma stranke','njeno znanje'],['Fall Collection','oder, triki']];
+ const pos=[[.22,.16],[.78,.16],[.22,.8],[.78,.8]];const pts=items.map((it,i)=>[W*pos[i][0],H*pos[i][1],it]);
+ nf.innerHTML=pts.map(p=>`<line x1="${cx}" y1="${H/2}" x2="${p[0]}" y2="${p[1]}" stroke="#ff5b1f" stroke-width="2" stroke-dasharray="3 5"/>`).join('')+
+ `<circle cx="${cx}" cy="${H/2}" r="${r*0.42}" fill="#ff5b1f"/><text x="${cx}" y="${H/2-4}" text-anchor="middle" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="22" fill="#121212">NFC</text><text x="${cx}" y="${H/2+16}" text-anchor="middle" font-size="13" fill="#121212">v podlogi</text>`+
+ pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#c9bdff"/><text x="${p[0]}" y="${p[1]+26}" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ee">${p[2][0]}</text><text x="${p[0]}" y="${p[1]+44}" text-anchor="middle" font-size="13" fill="#a9a6a0">${p[2][1]}</text>`).join('');
+};
+const ro2=new ResizeObserver(drawN);ro2.observe(nf);
+}
+</script>
+</body>
+</html>
