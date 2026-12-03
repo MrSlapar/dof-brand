@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vandri Servo</title>
+<title>Vandri Ossature</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,900;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -113,11 +113,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
 <body>
 
 <header class="hero">
- <div class="top"><span>Vandri Servo</span><nav><a href="#pomerjanje">3D</a><a href="#joze-tonka">Jože in Tonka</a><a href="#ideje">Ideje</a><a href="#liniji">Liniji</a><a href="#lasulje">Lasulje</a><a href="#test">Salto test</a><a href="#cgp">Podoba</a></nav></div>
- <div class="lm" aria-label="Znak VANDRI SERVO v tekoči kovini"><svg id="lm"></svg></div>
+ <div class="top"><span>Vandri Ossature</span><nav><a href="#pomerjanje">3D</a><a href="#joze-tonka">Jože in Tonka</a><a href="#ideje">Ideje</a><a href="#liniji">Liniji</a><a href="#lasulje">Lasulje</a><a href="#test">Salto test</a><a href="#cgp">Podoba</a></nav></div>
+ <div class="lm" aria-label="Znak VANDRI OSSATURE v tekoči kovini"><svg id="lm"></svg></div>
  <div class="hb">
   <h1>Elegantno na videz. <i>Narejeno za salto.</i></h1>
-  <p>Vandri Servo je zunanja plast robota: oblačila in lasulje, v katerih Jože in Tonka nastopata. Srajca in metuljček sta videti klasično, v resnici pa sta iz tankega materiala, ki diha, z odprtinami nad sklepi in motorji. Robot v njih pleše, se vrti in dela salte, pa se ne pregreje. Začnemo z Unitree G1, ki ga danes ponujamo.</p>
+  <p>Vandri Ossature je zunanja plast robota: oblačila in lasulje, v katerih Jože in Tonka nastopata. Srajca in metuljček sta videti klasično, v resnici pa sta iz tankega materiala, ki diha, z odprtinami nad sklepi in motorji. Robot v njih pleše, se vrti in dela salte, pa se ne pregreje. Začnemo z Unitree G1, ki ga danes ponujamo.</p>
  </div>
 </header>
 
@@ -212,13 +212,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
   <h2>Ime in podoba</h2>
   <div class="two">
    <div>
-    <p class="mut"><b style="color:#efece6;font-weight:500">Vandri Servo.</b> Servo je motor v vsakem sklepu robota. Vse, kar delamo, je narejeno okoli njih: zračne cone nad motorji, raztegljivi vstavki nad sklepi, kroj, ki pusti gib. Zveni kot modna hiša, pove pa, da gre za robote. Deluje v vseh jezikih.</p>
+    <p class="mut"><b style="color:#efece6;font-weight:500">Vandri Ossature.</b> Ossature je francoska beseda za ogrodje: ogrodje stavbe, okostje telesa in podkonstrukcija obleke. Pri robotu je ogrodje edino telo, ki ga ima. Mi ga oblečemo. Ime razume krojač in inženir.</p>
     <p class="mut">Znak je iz tekoče kovine, ker je robot iz kovine. Okoli njega je vse tiho: črno, belo, pesek. Krom se pojavi samo na znaku, etiketi in v kampanji.</p>
    </div>
    <div>
     <p class="mut">Druge možnosti v isti smeri:</p>
     <div class="names">
-     <div><b>Vandri Exo</b><span>zunanja plast, prejšnje ime</span></div>
+     <div><b>Vandri Servo</b><span>motor v sklepu, bolj robotsko</span></div>
      <div><b>Vandri Shell</b><span>lupina, bolj trdo</span></div>
      <div><b>Vandri Layer</b><span>plast, mehko in preprosto</span></div>
      <div><b>Vandri Chassis</b><span>tehnično, za inženirje</span></div>
@@ -241,7 +241,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
  </div>
 </section>
 
-<footer class="band" style="padding-block:28px"><span>Vandri Servo, koncept Vandri Robotics</span><span>December 2026</span></footer>
+<footer class="band" style="padding-block:28px"><span>Vandri Ossature, koncept Vandri Robotics</span><span>December 2026</span></footer>
 
 <script>
 {
@@ -355,15 +355,15 @@ const drawLM=()=>{
  lm.innerHTML=`<defs>${chromeDefs('cr')}${liquidF('cr',Math.max(2,fs/45))}<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#34363b"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="${w/2}" cy="${h*0.46+fs*0.42}" rx="${w*0.4}" ry="${fs*0.12}" fill="url(#pool)"/>
  <g class="drift"><text x="${w/2}" y="${h*0.46}" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, Didot, serif" font-weight="900" font-size="${fs}" letter-spacing="-2" fill="url(#cr)" filter="url(#crf)">VANDRI</text></g>
- <text x="${w/2}" y="${h*0.46+fs*0.66}" text-anchor="middle" font-family="Jost, sans-serif" font-size="${Math.max(14,fs*0.12)}" letter-spacing="${fs*0.1}" fill="#bdb8af">SERVO</text>`;
+ <text x="${w/2}" y="${h*0.46+fs*0.66}" text-anchor="middle" font-family="Jost, sans-serif" font-size="${Math.max(14,fs*0.12)}" letter-spacing="${fs*0.1}" fill="#bdb8af">OSSATURE</text>`;
 };
 const ro=new ResizeObserver(drawLM);ro.observe(lm);
 
 const mkb=(bg,inner,label,lc)=>`<div class="mk" style="background:${bg}">${inner}<small style="color:${lc}">${label}</small></div>`;
-const mini=(id,dark)=>`<svg viewBox="0 0 400 170"><defs>${chromeDefs(id)}${liquidF(id,2)}</defs><text x="200" y="84" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="104" letter-spacing="-2" fill="url(#${id})" filter="url(#${id}f)" ${dark?'':'stroke="#0b0b0c" stroke-width=".6"'}>VANDRI</text><text x="200" y="152" text-anchor="middle" font-family="Jost" font-size="16" letter-spacing="14" fill="${dark?'#bdb8af':'#0b0b0c'}">SERVO</text></svg>`;
+const mini=(id,dark)=>`<svg viewBox="0 0 400 170"><defs>${chromeDefs(id)}${liquidF(id,2)}</defs><text x="200" y="84" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="104" letter-spacing="-2" fill="url(#${id})" filter="url(#${id}f)" ${dark?'':'stroke="#0b0b0c" stroke-width=".6"'}>VANDRI</text><text x="200" y="152" text-anchor="middle" font-family="Jost" font-size="16" letter-spacing="14" fill="${dark?'#bdb8af':'#0b0b0c'}">OSSATURE</text></svg>`;
 const mono=id=>`<svg viewBox="0 0 160 160"><defs>${chromeDefs(id)}${liquidF(id,2)}</defs><text x="80" y="86" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="130" fill="url(#${id})" filter="url(#${id}f)">V</text></svg>`;
-const label=`<svg viewBox="0 0 240 120"><defs>${chromeDefs('lb')}</defs><rect x="12" y="24" width="216" height="72" fill="#0b0b0c"/><path d="M12 30 H228 M12 90 H228" stroke="#d8c9b0" stroke-width=".6" stroke-dasharray="2 2"/><text x="120" y="62" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="26" fill="url(#lb)">VANDRI</text><text x="120" y="80" text-anchor="middle" font-family="Jost" font-size="8" letter-spacing="3" fill="#d8c9b0">SERVO · G1 · JOŽE</text></svg>`;
-const tag=`<svg viewBox="0 0 200 200"><defs>${chromeDefs('hg')}</defs><path d="M60 26 H140 L156 48 V182 H44 V48 Z" fill="#0b0b0c"/><circle cx="100" cy="48" r="7" fill="#ffffff"/><text x="100" y="106" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="22" fill="url(#hg)">VANDRI</text><text x="100" y="126" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="2" fill="#d8c9b0">SERVO</text><text x="100" y="150" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="1" fill="#d8c9b0">NASTOP · 169 €</text></svg>`;
+const label=`<svg viewBox="0 0 240 120"><defs>${chromeDefs('lb')}</defs><rect x="12" y="24" width="216" height="72" fill="#0b0b0c"/><path d="M12 30 H228 M12 90 H228" stroke="#d8c9b0" stroke-width=".6" stroke-dasharray="2 2"/><text x="120" y="62" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="26" fill="url(#lb)">VANDRI</text><text x="120" y="80" text-anchor="middle" font-family="Jost" font-size="8" letter-spacing="3" fill="#d8c9b0">OSSATURE · G1 · JOŽE</text></svg>`;
+const tag=`<svg viewBox="0 0 200 200"><defs>${chromeDefs('hg')}</defs><path d="M60 26 H140 L156 48 V182 H44 V48 Z" fill="#0b0b0c"/><circle cx="100" cy="48" r="7" fill="#ffffff"/><text x="100" y="106" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="22" fill="url(#hg)">VANDRI</text><text x="100" y="126" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="2" fill="#d8c9b0">OSSATURE</text><text x="100" y="150" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="1" fill="#d8c9b0">NASTOP · 169 €</text></svg>`;
 $('marks').innerHTML=
  mkb('#0b0b0c',mini('m1',1),'Znak na temnem','#a7a29a')+
  mkb('#ffffff',mini('m2',0),'Znak na svetlem','#66625b')+
