@@ -289,7 +289,7 @@ const loader = new URDFLoader();
 const mgr = new THREE.LoadingManager();
 loader.manager = mgr;
 let got = 0;
-mgr.onProgress = (u, l, t) => { got = l; status.textContent = `Nalagam 3D model G1: ${l} od ${t} delov`; };
+mgr.onProgress = (u, l, t) => { got = l; status.textContent = document.documentElement.lang === 'en' ? `Loading the G1 3D model: ${l} of ${t} parts` : `Nalagam 3D model G1: ${l} od ${t} delov`; };
 loader.load('g1/g1.urdf', r => {
   r.rotation.x = -Math.PI / 2;
   mgr.onLoad = async () => {

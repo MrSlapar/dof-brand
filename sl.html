@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vandri Ossature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,900;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE dostopen luksuz za nastope: elegantno na videz, športno po izdelavi
+   IDEA garderoba za nastope Jožeta in Tonke: tehnični list kostuma, ki zdrži ples in salto
+   PICTURE Jože in Tonka v nastopni opremi, z označenimi zračnimi conami in sklepi
+   COLOUR tuš #0b0b0c, krom (preliv) samo v znaku, pesek #d8c9b0, kreda #fff
+   TYPE Bodoni Moda 900 za kromiran znak, Bodoni 400 za naslove, Jost za besedilo
+   LAYOUT črn uvod z znakom, pod njim Jože in Tonka z oznakami, nato liniji, lasulje, test; telefon: vse v en stolpec */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#0b0b0c,#efece6);--mut:light-dark(#66625b,#a7a29a);--sand:light-dark(#d8c9b0,#26221c);--sand2:light-dark(#efe7da,#17150f);--line:light-dark(#e4ddd1,#2a2826);--air:#4a90c2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Jost",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:20px}
+h3{font-size:26px}
+p{margin:0 0 14px;max-width:62ch}
+.hero{background:#0b0b0c;color:#efece6}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px max(5vw,16px);font-size:15px}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top a{color:inherit;text-decoration:none}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.lm{position:relative;height:clamp(220px,32vw,430px)}
+.lm svg{position:absolute;inset:0;width:100%;height:100%}
+.hb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:0 max(5vw,16px) clamp(36px,5vw,72px);max-width:1340px;margin:0 auto;align-items:end}
+.hb h1{font-size:clamp(36px,4.8vw,64px)}
+.hb h1 i{font-style:italic}
+.hb p{color:#bdb8af;margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.pl{background:var(--sand2);position:relative;aspect-ratio:3/4}
+.pl svg{position:absolute;inset:0;width:100%;height:100%}
+.pl .nm{position:absolute;left:16px;top:12px;font-family:"Bodoni Moda",serif;font-size:clamp(24px,3vw,36px)}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px}
+.legend li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.legend .k{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;display:grid;place-items:center;font-weight:500}
+.legend b{font-weight:500}
+.legend span{color:var(--mut)}
+.sand{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent);vertical-align:top}
+th{font-weight:500}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.line-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.line-h h3{font-size:clamp(28px,3vw,38px)}
+.line-h span{color:var(--mut);font-size:15px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,2vw,24px)}
+.card .pl{aspect-ratio:3/4.2}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;flex-wrap:wrap}
+.card h4{font-family:"Bodoni Moda",serif;font-weight:400;font-size:24px;margin:0}
+.card .pr{font-size:22px;white-space:nowrap}
+.card .sub{color:var(--mut);font-size:15px;margin:2px 0 8px}
+.card ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.card li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.card li b{font-weight:500}
+.card li span{color:var(--mut)}
+.wigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.wig .pl{aspect-ratio:1}
+.wig h4{font-family:"Bodoni Moda",serif;font-weight:400;font-size:21px;margin:10px 0 0;display:flex;justify-content:space-between;gap:8px}
+.wig h4 span{font-family:"Jost";font-size:17px;white-space:nowrap}
+.wig p{font-size:14px;color:var(--mut);margin:2px 0 0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.rules div{border-top:1px solid var(--ink);padding:16px 0 24px}
+.rules b{font-family:"Bodoni Moda",serif;font-weight:400;font-style:italic;font-size:22px;display:block;margin-bottom:4px}
+.rules span{font-size:15px;opacity:.8}
+.cgp{background:#0b0b0c;color:#efece6}
+.cgp .mut{color:#a7a29a}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.mk{aspect-ratio:4/3;position:relative;display:grid;place-items:center;overflow:hidden}
+.mk svg{width:86%;height:86%}
+.mk small{position:absolute;left:12px;bottom:8px;font-size:13px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
+.names div{border-top:1px solid #3a3835;padding:12px 0}
+.names b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;display:block}
+.names span{font-size:15px;color:#a7a29a}
+.next ol{margin:0;padding-left:1.2em}
+.next li{margin-bottom:14px;max-width:62ch}
+.next li b{font-weight:500}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.hb,.two{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.duo,.rules{grid-template-columns:minmax(0,1fr)}.top nav{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.drift{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(1.2%,-1.5%)}}}
+.v3{position:relative;height:clamp(460px,72vh,760px);background:radial-gradient(ellipse at 50% 85%,var(--sand) 0,var(--sand2) 60%)}
+.v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.v3 .st{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctl button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 15px "Jost",sans-serif;cursor:pointer;border-radius:99px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ctl .sep{width:1px;height:28px;background:var(--line);margin:0 6px}
+.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+.pl.has3d img{opacity:1}
+.pl.has3d svg{opacity:0}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 clamp(20px,3vw,40px)}
+.ideas div{border-top:1px solid var(--ink);padding:14px 0 22px}
+.ideas b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;display:flex;justify-content:space-between;gap:8px}
+.ideas b span{font-family:"Jost";font-size:16px;white-space:nowrap}
+.ideas p{font-size:15px;color:var(--mut);margin:4px 0 0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","urdf-loader":"https://cdn.jsdelivr.net/npm/urdf-loader@0.13.1/src/URDFLoader.js"}}</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="top"><span>Vandri Ossature</span><nav><a href="#pomerjanje">3D</a><a href="#joze-tonka">Jože in Tonka</a><a href="#ideje">Ideje</a><a href="#liniji">Liniji</a><a href="#lasulje">Lasulje</a><a href="#test">Salto test</a><a href="#cgp">Podoba</a><a href="./">EN</a></nav></div>
+ <div class="lm" aria-label="Znak VANDRI OSSATURE v tekoči kovini"><svg id="lm"></svg></div>
+ <div class="hb">
+  <h1>Elegantno na videz. <i>Narejeno za salto.</i></h1>
+  <p>Vandri Ossature je zunanja plast robota: oblačila in lasulje, v katerih Jože in Tonka nastopata. Srajca in metuljček sta videti klasično, v resnici pa sta iz tankega materiala, ki diha, z odprtinami nad sklepi in motorji. Robot v njih pleše, se vrti in dela salte, pa se ne pregreje. Začnemo z Unitree G1, ki ga danes ponujamo.</p>
+ </div>
+</header>
+
+<section class="band" id="pomerjanje">
+ <div class="in">
+  <h2>Pomerjanje na 3D modelu G1</h2>
+  <p style="color:var(--mut)">Uradni Unitreejev model G1, 23 sklepov. Oblačila so pripeta na sklepe, zato se premikajo z robotom. Izberi komplet in poglej, kako se obnese pri plesu in saltu. Modri vzorec so zračne cone in raztegljivi vstavki. Model zavrtiš z miško ali prstom.</p>
+  <div class="v3" id="v3d"><span class="st" id="v3s">Nalagam 3D model G1</span></div>
+  <div class="ctl" id="ctl-o"></div>
+  <div class="ctl" id="ctl-m"><button data-m="dance" aria-pressed="true">Ples</button><button data-m="flip" aria-pressed="false">Salto</button><button data-m="stand" aria-pressed="false">Mirno</button></div>
+  <p class="note">3D model: Unitree Robotics, G1 23 DOF, licenca BSD-3. Oblačila so poenostavljen prikaz kroja, ne simulacija tkanine.</p>
+ </div>
+</section>
+
+<section class="band" id="joze-tonka">
+ <div class="in">
+  <h2>Kot oblečemo Jožeta in Tonko, samo bolje</h2>
+  <p style="color:var(--mut);margin-bottom:26px">Dve verziji istega robota. Jože nosi srajco, metuljček in hlače, Tonka bluzo, pentljo in krilo s hlačkami. Na videz klasična garderoba, po izdelavi športna oprema.</p>
+  <div class="duo">
+   <div class="pl" style="--bgf:var(--sand2)"><span class="nm">Jože</span><svg id="fj" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)"></svg></div>
+   <div class="pl" style="--bgf:var(--sand2)"><span class="nm">Tonka</span><svg id="ft" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)"></svg></div>
+  </div>
+  <ul class="legend" id="legend"></ul>
+ </div>
+</section>
+
+<section class="band sand">
+ <div class="in two">
+  <div>
+   <h2>Izgleda isto, diha drugače</h2>
+   <p>Klasična srajca iz bombažnega popelina tehta okoli 120 g/m², ne razteza se in zadrži toploto. Robot v njej ne more dvigniti rok nad glavo, pri saltu pa se razpara pod pazduho.</p>
+   <p>Mi uporabimo tkanine iz športne opreme, ki so na videz enake: pletenino z videzom popelina, laserske luknjice in mrežo v isti barvi. Od daleč srajca, od blizu dres.</p>
+  </div>
+  <div class="scroll"><table>
+   <tr><th>Kos</th><th>Na videz</th><th>V resnici</th><th>Teža</th></tr>
+   <tr><td>Srajca, bluza</td><td>bel popelin</td><td>poliamid z elastanom, 4-smerni raztezek, mreža pod pazduho in na hrbtu</td><td class="n">~90 g</td></tr>
+   <tr><td>Metuljček, pentlja</td><td>svila</td><td>saten, prišit na ovratnik, brez sponke</td><td class="n">~10 g</td></tr>
+   <tr><td>Hlače, krilo</td><td>volna</td><td>elastična pletenina, raztegljiv vstavek na kolenu</td><td class="n">~120 g</td></tr>
+   <tr><td>Lasulja</td><td>prava pričeska</td><td>toplotno odporno vlakno, mrežasta kapa, odprto teme</td><td class="n">~70 g</td></tr>
+   <tr><td>Celota</td><td></td><td>vse se obleče in sleče v dveh minutah</td><td class="n">pod 300 g</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="liniji">
+ <div class="in">
+  <h2>Dve liniji, ena za vsakega</h2>
+  <div class="line-h"><h3>Linija Jože</h3><span>moški kroj, G1</span></div>
+  <div class="pk" id="pkj"></div>
+  <div class="line-h"><h3>Linija Tonka</h3><span>ženski kroj, G1</span></div>
+  <div class="pk" id="pkt"></div>
+  <p class="note">Cene so okvirne, za komplet z etiketo, brez DDV. Lasulja ni vključena.</p>
+ </div>
+</section>
+
+<section class="band sand" id="lasulje">
+ <div class="in">
+  <h2>Lasulje za robote</h2>
+  <p style="margin-bottom:26px">Na glavi G1 so senzorji, ki morajo videti ven. Zato imajo naše lasulje odprto teme in pusti obraz prost. Kapa je iz mreže, da glava ne zadržuje toplote, pritrdi pa se z ježkom na dva trakova na glavi, zato ostane na mestu tudi pri saltu.</p>
+  <div class="wigs" id="wigs"></div>
+  <p class="note">Za nastope s salti priporočamo kratke pričeske ali tesno spet čop. Dolgi lasje se lahko ujamejo v ramenski sklep.</p>
+ </div>
+</section>
+
+<section class="band" id="test">
+ <div class="in">
+  <h2>Salto test: kos gre v prodajo šele, ko ga prestane</h2>
+  <div class="rules" id="rules"></div>
+  <p class="note">Mere G1 so iz Unitreejeve specifikacije: 132 × 45 × 20 cm. Pred prvim krojem jih izmerimo na Jožetu in Tonki.</p>
+ </div>
+</section>
+
+<section class="band" id="ideje">
+ <div class="in">
+  <h2>Še ideje, ki jih lahko prodamo takoj</h2>
+  <div class="ideas">
+   <div><b>Dedek Mraz <span>99 €</span></b><p>Rdeča obleka z belo obrobo, kapa z odprtim temenom. December je čas, ko trgovine in podjetja najemajo največ.</p></div>
+   <div><b>Narodna noša <span>189 €</span></b><p>Gorenjska noša za Jožeta, avba za Tonko, iz tanke tkanine. Za turistične dogodke, sprejeme in Slovenijo v tujini.</p></div>
+   <div><b>Navijaški dres <span>79 €</span></b><p>Dres reprezentance s številko in imenom robota. Za tekme, navijaške cone in sponzorje.</p></div>
+   <div><b>Uniforma stranke <span>od 149 €</span></b><p>Predpasnik ali polo majica v barvah trgovine, z logotipom. Robot v trgovini je del ekipe.</p></div>
+   <div><b>Natakar <span>139 €</span></b><p>Bel suknjič, črne hlače in metuljček, za catering in gala večerje, kjer robot pozdravlja goste.</p></div>
+   <div><b>Pust in noč čarovnic <span>od 69 €</span></b><p>Kostumi za sezono: Kurent za Jožeta, za Tonko čarovnica. Mesec ali dva najemov, ki jih zdaj nimamo.</p></div>
+   <div><b>Zimska oprema <span>119 €</span></b><p>Smučarska jakna in kapa s prostim temenom za zimske sejme in smučišča. Tanka, ker robota ne grejemo, ampak oblačimo.</p></div>
+   <div><b>Poročni par <span>229 €</span></b><p>Jože v smokingu, Tonka v beli obleki do kolen. Za poročne sejme in salone.</p></div>
+  </div>
+  <p class="note">Pri vsakem kostumu ostanejo senzorji na glavi in obraz prosti, brada Dedka Mraza ne sme zakriti kamere.</p>
+ </div>
+</section>
+
+<section class="band cgp" id="cgp">
+ <div class="in">
+  <h2>Ime in podoba</h2>
+  <div class="two">
+   <div>
+    <p class="mut"><b style="color:#efece6;font-weight:500">Vandri Ossature.</b> Ossature je francoska beseda za ogrodje: ogrodje stavbe, okostje telesa in podkonstrukcija obleke. Pri robotu je ogrodje edino telo, ki ga ima. Mi ga oblečemo. Ime razume krojač in inženir.</p>
+    <p class="mut">Znak je iz tekoče kovine, ker je robot iz kovine. Okoli njega je vse tiho: črno, belo, pesek. Krom se pojavi samo na znaku, etiketi in v kampanji.</p>
+   </div>
+   <div>
+    <p class="mut">Druge možnosti v isti smeri:</p>
+    <div class="names">
+     <div><b>Vandri Servo</b><span>motor v sklepu, bolj robotsko</span></div>
+     <div><b>Vandri Shell</b><span>lupina, bolj trdo</span></div>
+     <div><b>Vandri Layer</b><span>plast, mehko in preprosto</span></div>
+     <div><b>Vandri Chassis</b><span>tehnično, za inženirje</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="marks" id="marks"></div>
+ </div>
+</section>
+
+<section class="band next">
+ <div class="in two">
+  <h2>Prvi teden: Jože v novi srajci</h2>
+  <ol>
+   <li><b>Izmeri Jožeta in Tonko.</b> Obseg trupa, dolžina rok in nog, kje so motorji in kje se ogrejejo. Pol ure s centimetrom in termokamero.</li>
+   <li><b>Kupi tkanino in dve lasulji.</b> Meter pletenine z videzom popelina, meter mreže, satenast trak, dve lasulji iz toplotno odpornega vlakna.</li>
+   <li><b>Šivilja sešije srajco in metuljček.</b> Po kroju obstoječe srajce, z mrežo in vstavki. Lasuljam izreže teme.</li>
+   <li><b>Salto test.</b> Ples, obrati in salto, termokamera pred in po. Če zdrži, naredimo še Tonkino bluzo.</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px"><span>Vandri Ossature, koncept Vandri Robotics</span><span>December 2026</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const INK='currentColor',AIR='#4a90c2';
+const chromeDefs=id=>`<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#a7adb5"/><stop offset=".4" stop-color="#f5f6f8"/><stop offset=".52" stop-color="#3e4147"/><stop offset=".66" stop-color="#dfe2e6"/><stop offset=".82" stop-color="#7d828a"/><stop offset="1" stop-color="#eef0f2"/></linearGradient>`;
+const liquidF=(id,b=3)=>`<filter id="${id}f" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="${b}" result="bl"/><feSpecularLighting in="bl" surfaceScale="${b*2}" specularConstant="1.2" specularExponent="26" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/></filter>`;
+const meshDef=`<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="${AIR}" opacity=".6"/></pattern>`;
+
+/* lasulje */
+const hairs={
+ short:c=>`<path d="M126 66 Q122 36 139 32 L139 41 Q131 45 131 66 Z M174 66 Q178 36 161 32 L161 41 Q169 45 169 66 Z" fill="${c}"/><path d="M131 50 Q136 46 139 47" stroke="${c}" stroke-width="5" fill="none"/>`,
+ side:c=>`<path d="M126 70 Q120 34 139 30 L139 41 Q130 46 131 70 Z M174 70 Q180 38 161 30 L161 41 Q170 46 169 70 Z" fill="${c}"/><path d="M128 44 Q138 36 162 46" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ grey:c=>`<path d="M127 64 Q124 38 139 33 L139 41 Q132 45 132 64 Z M173 64 Q176 38 161 33 L161 41 Q168 45 168 64 Z" fill="${c}"/><path d="M128 64 L128 84 M172 64 L172 84" stroke="${c}" stroke-width="4"/>`,
+ bob:c=>`<path d="M128 50 Q124 32 139 30 L139 40 Q132 44 132 60 L132 98 Q126 100 120 97 Q118 70 128 50 Z M172 50 Q176 32 161 30 L161 40 Q168 44 168 60 L168 98 Q174 100 180 97 Q182 70 172 50 Z" fill="${c}"/>`,
+ pony:c=>`<path d="M127 60 Q124 34 139 31 L139 40 Q131 44 131 60 Z M173 60 Q176 34 161 31 L161 40 Q169 44 169 60 Z" fill="${c}"/><path d="M172 46 Q194 52 190 92 Q188 112 180 120" stroke="${c}" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="174" cy="47" r="4" fill="#0b0b0c"/>`,
+ wave:c=>`<path d="M128 50 Q122 32 139 30 L139 40 Q132 44 132 60 Q130 90 136 118 Q124 122 116 112 Q120 96 118 80 Q118 62 128 50 Z M172 50 Q178 32 161 30 L161 40 Q168 44 168 60 Q170 90 164 118 Q176 122 184 112 Q180 96 182 80 Q182 62 172 50 Z" fill="${c}"/>`
+};
+
+/* croquis G1 */
+const croq=(o,marks)=>{
+ const legs=[[138,330,134,468,132,588],[162,330,168,468,172,588]].map(l=>`<path d="M${l[0]-8} ${l[1]} L${l[2]-7} ${l[3]} L${l[4]-6} ${l[5]} M${l[0]+8} ${l[1]} L${l[2]+7} ${l[3]} L${l[4]+6} ${l[5]}" fill="none"/><circle cx="${l[2]}" cy="${l[3]}" r="8" fill="var(--bgf)"/>`).join('');
+ const sf=o.shoes||'none';
+ const feet=`<path d="M118 590 Q120 580 132 580 L140 580 Q146 586 146 600 L116 600 Z" fill="${sf}"/><path d="M160 580 L172 580 Q184 580 186 590 L188 600 L158 600 Q156 586 160 580 Z" fill="${sf}"/>`+(o.shoes?`<path d="M116 600 H146 M158 600 H188" stroke-width="3" stroke="#ffffff"/>`:'');
+ const pe=o.pend||586,lg=pe>500;
+ let low='';
+ if(o.pants){low=`<path d="M124 318 L176 318 L${lg?184:180} ${pe} L${lg?160:154} ${pe} L152 360 L148 360 L${lg?140:146} ${pe} L${lg?116:120} ${pe} Z" fill="${o.pf}"/>`;
+  if(lg)low+=`<path d="M124 452 L144 452 L143 486 L125 486 Z M156 452 L178 452 L179 486 L159 486 Z" fill="url(#mesh)" stroke="${AIR}" stroke-width=".8"/>`;}
+ if(o.skirt)low=`<path d="M124 318 L176 318 L180 ${o.skirt} L120 ${o.skirt} Z" fill="${o.sf}"/><path d="M122 ${o.skirt-6} H178" stroke="#efece6" stroke-width=".8" fill="none"/>`;
+ const arms=[[112,128,98,238,102,326],[188,128,202,238,198,326]].map(a=>`<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]} L${a[4]} ${a[5]}" fill="none" stroke-width="12" stroke-linecap="round" opacity=".16"/><path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]} L${a[4]} ${a[5]}" fill="none"/>`).join('');
+ const hands=`<ellipse cx="103" cy="338" rx="7" ry="12" fill="none"/><ellipse cx="197" cy="338" rx="7" ry="12" fill="none"/>`;
+ const L=o.len||320,S=o.sleeve||300,wd=(o.wide||0)/2;
+ const dk=o.tf==='#0b0b0c',lt=dk?'#efece6':INK;
+ let top='';
+ if(o.top){
+  top=`<path d="M150 104 L110 116 Q98 122 ${96-wd} 140 L${88-wd} 236 L92 ${S} L110 ${S} L114 190 L${112-wd} ${L} L${188+wd} ${L} L186 190 L190 ${S} L208 ${S} L${212+wd} 236 L${204+wd} 140 Q202 122 190 116 Z" fill="${o.tf}"/>`;
+  top+=`<path d="M116 150 L124 150 L126 230 L116 230 Z M176 150 L184 150 L184 230 L174 230 Z" fill="url(#mesh)" stroke="${AIR}" stroke-width=".8"/>`;
+  top+=`<ellipse cx="98" cy="236" rx="7" ry="11" fill="var(--bgf)" stroke="${AIR}"/><ellipse cx="202" cy="236" rx="7" ry="11" fill="var(--bgf)" stroke="${AIR}"/>`;
+  if(o.shirt)top+=`<path d="M138 106 L150 122 L162 106 L158 102 L150 112 L142 102 Z" fill="#ffffff"/><path d="M150 122 L150 ${L}" fill="none"/><circle cx="150" cy="160" r="1.8" fill="${INK}" stroke="none"/><circle cx="150" cy="200" r="1.8" fill="${INK}" stroke="none"/><circle cx="150" cy="240" r="1.8" fill="${INK}" stroke="none"/><circle cx="150" cy="280" r="1.8" fill="${INK}" stroke="none"/>`;
+  if(o.zip)top+=`<path d="M150 108 L150 ${L}" stroke="${lt}" fill="none"/><path d="M94 ${S-10} H110 M190 ${S-10} H208" stroke="${lt}" fill="none"/>`;
+  if(o.hood)top+=`<path d="M122 118 Q118 98 130 92 M178 118 Q182 98 170 92" fill="none" stroke-width="2.4"/><path d="M124 250 H176 L172 288 H128 Z" fill="none"/>`;
+  if(o.tee)top+=`<path d="M138 106 Q150 116 162 106" fill="none" stroke="${lt}"/>`;
+ }
+ if(o.vest)top+=`<path d="M128 118 L142 112 L150 150 L158 112 L172 118 L184 190 L182 300 L150 314 L118 300 L116 190 Z" fill="#0b0b0c"/><circle cx="150" cy="200" r="1.8" fill="#efece6" stroke="none"/><circle cx="150" cy="236" r="1.8" fill="#efece6" stroke="none"/><circle cx="150" cy="272" r="1.8" fill="#efece6" stroke="none"/>`;
+ if(o.bow)top+=`<path d="M139 109 L150 114 L139 119 Z M161 109 L150 114 L161 119 Z" fill="#0b0b0c"/>`;
+ if(o.ribbon)top+=`<path d="M141 108 Q150 116 159 108 M150 114 L144 134 M150 114 L157 132" stroke="#0b0b0c" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(o.leo)top=`<path d="M98 160 L98 236 L102 316 M202 160 L202 236 L198 316" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity=".6" fill="none"/><path d="M124 120 Q150 112 176 120 L182 200 L174 300 Q160 336 150 340 Q140 336 126 300 L118 200 Z" fill="#ffffff"/><path d="M140 140 L160 140 L160 240 L140 240 Z" fill="url(#mesh)" stroke="${AIR}" stroke-width=".8"/><path d="M122 300 H178" stroke="#c9a77c" stroke-width="5" fill="none"/>`;
+ let tutu='';
+ if(o.tutu){for(let k=0;k<5;k++){const w=80-k*7,y=300+k*7;tutu+=`<path d="M${150-w} ${y+26} Q${150-w/2} ${y+38} 150 ${y+30} Q${150+w/2} ${y+40} ${150+w} ${y+26} Q${150+w*0.7} ${y-4} 150 ${y-6} Q${150-w*0.7} ${y-4} ${150-w} ${y+26} Z" fill="#ffffff" fill-opacity=".75"/>`}}
+ const head=`<path d="M145 92 L145 108 M155 92 L155 108" fill="none"/><rect x="128" y="40" width="44" height="54" rx="20" fill="var(--bgf)"/><rect x="134" y="56" width="32" height="20" rx="10" fill="#0b0b0c"/><rect x="140" y="31" width="20" height="9" rx="3" fill="none" stroke="${AIR}"/>`;
+ const hair=o.hair?hairs[o.hair](o.hc||'#2b2118'):'';
+ const cap=o.cap?`<path d="M128 58 Q128 40 140 38 L140 44 L160 44 L160 38 Q172 40 172 58 Z" fill="${o.cap}"/><path d="M166 56 L198 60 L168 64 Z" fill="${o.cap}"/>`:'';
+ const mk=(marks||[]).map((m,i)=>`<circle cx="${m[0]}" cy="${m[1]}" r="9" fill="${INK}" stroke="var(--bgf)" stroke-width="2"/><text x="${m[0]}" y="${m[1]+4}" text-anchor="middle" font-family="Jost" font-size="11" font-weight="500" fill="var(--bgf)" stroke="none">${i+1}</text>`).join('');
+ return `<defs>${meshDef}</defs><ellipse cx="150" cy="610" rx="70" ry="6" fill="${INK}" opacity=".08"/><g stroke="${INK}" stroke-width="1.2" stroke-linejoin="round">${legs}${feet}${low}${arms}${hands}${tutu}${top}${head}${hair}${cap}</g>${mk}`;
+};
+
+const joze={top:1,shirt:1,tf:'#ffffff',bow:1,pants:1,pf:'#0b0b0c',hair:'side',hc:'#2b2118',shoes:'#0b0b0c'};
+const tonka={top:1,shirt:1,tf:'#ffffff',ribbon:1,skirt:420,sf:'#0b0b0c',hair:'bob',hc:'#3a2a1c',shoes:'#0b0b0c'};
+const M=[[150,22],[214,190],[202,236],[150,112],[150,468]];
+$('fj').innerHTML=croq(joze,M);
+$('ft').innerHTML=croq(tonka,M);
+const legend=[
+ ['Odprto teme','lasulja pusti senzorje na glavi proste'],
+ ['Mreža v isti barvi','pod pazduho in ob trupu, kjer se motorji ogrejejo'],
+ ['Odprt komolec','raztegljiv vstavek, roka se upogne do konca'],
+ ['Prišit metuljček','brez sponke in magnetov, ne odpade pri saltu'],
+ ['Koleno prosto','raztegljiv mrežast vstavek pri Jožetu, krilo nad kolenom pri Tonki']
+];
+$('legend').innerHTML=legend.map((l,i)=>`<li><span class="k">${i+1}</span><div><b>${l[0]}</b><br><span>${l[1]}</span></div></li>`).join('');
+
+const card=k=>`<article class="card"><div class="pl" style="--bgf:var(--sand2)"><img data-o="${k.k}" alt="${k.n} na 3D modelu G1"><svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)">${croq(k.o)}</svg></div><div class="hd"><h4>${k.n}</h4><span class="pr">${k.p}</span></div><div class="sub">${k.s}</div><ul>${k.it.map(i=>`<li><b>${i[0]}</b> <span>${i[1]}</span></li>`).join('')}</ul></article>`;
+const J=[
+ {k:'jozeN',n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditelj',o:joze,it:[['Srajca','pletenina z videzom popelina, mreža'],['Metuljček','prišit na ovratnik'],['Hlače','raztegljive, mreža na kolenu']]},
+ {k:'jozeV',n:'Nastop s telovnikom',p:'199 €',s:'Poroke, gala večerje',o:{...joze,vest:1},it:[['Telovnik','tanka pletenina, odprt hrbet'],['Srajca in metuljček','kot pri nastopu'],['Hlače','raztegljive']]},
+ {k:'sportJ',n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',pants:1,pf:'#0b0b0c',pend:440,cap:'#0b0b0c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Kratke hlače','koleno popolnoma prosto'],['Kapa','izrez za senzor na temenu']]},
+ {k:'casualJ',n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,hood:1,tf:'#d8c9b0',wide:8,pants:1,pf:'#8a7a5f',pend:430,hair:'short',hc:'#2b2118'},it:[['Pulover s kapuco','zadrga na hrbtu nad baterijo'],['Kratke hlače','raztegljive'],['Lasulja','kratka, posebej']]}
+];
+const T=[
+ {k:'tonkaN',n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditeljica',o:tonka,it:[['Bluza','pletenina z videzom popelina, mreža'],['Pentlja','prišita na ovratnik'],['Krilo s hlačkami','nad kolenom, varno za salto']]},
+ {k:'sportT',n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',skirt:410,sf:'#0b0b0c',hair:'pony',hc:'#3a2a1c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Krilo s hlačkami','elastično'],['Lasulja s čopom','tesno spet, za salto']]},
+ {k:'casualT',n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,tee:1,tf:'#d8c9b0',skirt:415,sf:'#8a7a5f',hair:'wave',hc:'#3a2a1c'},it:[['Pletena majica','tanka, z mrežo na hrbtu'],['Krilo s hlačkami','raztegljivo'],['Lasulja','valovi do ramen']]},
+ {k:'ballet',n:'Balet',p:'249 €',s:'Oder, televizija, po meri',o:{leo:1,tutu:1,hair:'pony',hc:'#3a2a1c'},it:[['Triko','lycra, mreža na hrbtu'],['Romantični tutu','mehak til, roke proste'],['Merjenje','dve pomerjanji na robotu']]}
+];
+$('pkj').innerHTML=J.map(card).join('');
+$('pkt').innerHTML=T.map(card).join('');
+
+const W=[
+ ['Klasik','59 €','Jože, kratka s prečo','side','#2b2118'],
+ ['Kratka','49 €','Jože, za šport in salto','short','#2b2118'],
+ ['Gospod','69 €','Jože, siva, za gala','grey','#9a9690'],
+ ['Bob','59 €','Tonka, do brade','bob','#3a2a1c'],
+ ['Čop','59 €','Tonka, tesno spet, za salto','pony','#3a2a1c'],
+ ['Valovi','79 €','Tonka, do ramen, za oder','wave','#b8925a']
+];
+$('wigs').innerHTML=W.map(w=>`<div class="wig"><div class="pl" style="--bgf:var(--sand2)"><svg viewBox="96 10 108 130" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)"><g stroke="currentColor" stroke-width="1.2"><path d="M145 92 L145 108 M155 92 L155 108" fill="none"/><rect x="128" y="40" width="44" height="54" rx="20" fill="var(--bgf)"/><rect x="134" y="56" width="32" height="20" rx="10" fill="#0b0b0c"/><rect x="140" y="31" width="20" height="9" rx="3" fill="none" stroke="#4a90c2"/>${hairs[w[3]](w[4])}</g></svg></div><h4>${w[0]} <span>${w[1]}</span></h4><p>${w[2]}</p></div>`).join('');
+
+const rules=[
+ ['Ples 10 minut','Celotna koreografija nastopa. Nič se ne sme premakniti, odpeti ali zatakniti.'],
+ ['Salto ×10','Lasulja ostane na mestu, metuljček na ovratniku, šivi cel.'],
+ ['Termokamera','Motorji v kompletu največ nekaj stopinj toplejši kot brez njega.'],
+ ['Roke nad glavo','Polni gib v rami in komolcu, brez napetosti v blagu.'],
+ ['Menjava baterije','V desetih sekundah, brez slačenja, prek zadrge na hrbtu.'],
+ ['Brez magnetov','V trupu je senzor ravnotežja. Zapenjamo z ježkom in pritiskači.']
+];
+$('rules').innerHTML=rules.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+
+/* tekoča kovina */
+const lm=$('lm');
+const drawLM=()=>{
+ const w=lm.clientWidth,h=lm.clientHeight,fs=Math.min(w*0.19,h*0.6);
+ lm.innerHTML=`<defs>${chromeDefs('cr')}${liquidF('cr',Math.max(2,fs/45))}<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#34363b"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="${w/2}" cy="${h*0.46+fs*0.42}" rx="${w*0.4}" ry="${fs*0.12}" fill="url(#pool)"/>
+ <g class="drift"><text x="${w/2}" y="${h*0.46}" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, Didot, serif" font-weight="900" font-size="${fs}" letter-spacing="-2" fill="url(#cr)" filter="url(#crf)">VANDRI</text></g>
+ <text x="${w/2}" y="${h*0.46+fs*0.66}" text-anchor="middle" font-family="Jost, sans-serif" font-size="${Math.max(14,fs*0.12)}" letter-spacing="${fs*0.1}" fill="#bdb8af">OSSATURE</text>`;
+};
+const ro=new ResizeObserver(drawLM);ro.observe(lm);
+
+const mkb=(bg,inner,label,lc)=>`<div class="mk" style="background:${bg}">${inner}<small style="color:${lc}">${label}</small></div>`;
+const mini=(id,dark)=>`<svg viewBox="0 0 400 170"><defs>${chromeDefs(id)}${liquidF(id,2)}</defs><text x="200" y="84" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="104" letter-spacing="-2" fill="url(#${id})" filter="url(#${id}f)" ${dark?'':'stroke="#0b0b0c" stroke-width=".6"'}>VANDRI</text><text x="200" y="152" text-anchor="middle" font-family="Jost" font-size="16" letter-spacing="14" fill="${dark?'#bdb8af':'#0b0b0c'}">OSSATURE</text></svg>`;
+const mono=id=>`<svg viewBox="0 0 160 160"><defs>${chromeDefs(id)}${liquidF(id,2)}</defs><text x="80" y="86" text-anchor="middle" dominant-baseline="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="130" fill="url(#${id})" filter="url(#${id}f)">V</text></svg>`;
+const label=`<svg viewBox="0 0 240 120"><defs>${chromeDefs('lb')}</defs><rect x="12" y="24" width="216" height="72" fill="#0b0b0c"/><path d="M12 30 H228 M12 90 H228" stroke="#d8c9b0" stroke-width=".6" stroke-dasharray="2 2"/><text x="120" y="62" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="26" fill="url(#lb)">VANDRI</text><text x="120" y="80" text-anchor="middle" font-family="Jost" font-size="8" letter-spacing="3" fill="#d8c9b0">OSSATURE · G1 · JOŽE</text></svg>`;
+const tag=`<svg viewBox="0 0 200 200"><defs>${chromeDefs('hg')}</defs><path d="M60 26 H140 L156 48 V182 H44 V48 Z" fill="#0b0b0c"/><circle cx="100" cy="48" r="7" fill="#ffffff"/><text x="100" y="106" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="900" font-size="22" fill="url(#hg)">VANDRI</text><text x="100" y="126" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="2" fill="#d8c9b0">OSSATURE</text><text x="100" y="150" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="1" fill="#d8c9b0">NASTOP · 169 €</text></svg>`;
+$('marks').innerHTML=
+ mkb('#0b0b0c',mini('m1',1),'Znak na temnem','#a7a29a')+
+ mkb('#ffffff',mini('m2',0),'Znak na svetlem','#66625b')+
+ mkb('#d8c9b0',mono('m3'),'Monogram','#0b0b0c')+
+ mkb('#efe7da',label,'Tkana etiketa','#66625b')+
+ mkb('#1a1b1d',mono('m4'),'Ikona','#a7a29a')+
+ mkb('#ffffff',tag,'Obešanka','#66625b');
+}
+</script>
+
+<script>
+{
+const outs=[['jozeN','Jože, nastop'],['jozeV','Jože, telovnik'],['sportJ','Jože, šport'],['casualJ','Jože, casual'],['tonkaN','Tonka, nastop'],['sportT','Tonka, šport'],['casualT','Tonka, casual'],['ballet','Tonka, balet']];
+const co=document.getElementById('ctl-o'),cm=document.getElementById('ctl-m');
+co.innerHTML=outs.map((o,i)=>`<button data-o="${o[0]}" aria-pressed="${i?'false':'true'}">${o[1]}</button>`).join('');
+co.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.G1)return;co.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));window.G1.setOutfit(b.dataset.o)});
+cm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.G1)return;cm.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));window.G1.setMode(b.dataset.m)});
+}
+</script>
+<script type="module" src="g1/viewer.js"></script>
+</body>
+</html>
