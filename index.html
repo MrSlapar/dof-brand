@@ -91,18 +91,46 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
 @media(max-width:900px){.hb,.two{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.duo,.rules{grid-template-columns:minmax(0,1fr)}.top nav{display:none}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:no-preference){.drift{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(1.2%,-1.5%)}}}
+.v3{position:relative;height:clamp(460px,72vh,760px);background:radial-gradient(ellipse at 50% 85%,var(--sand) 0,var(--sand2) 60%)}
+.v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.v3 .st{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctl button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 15px "Jost",sans-serif;cursor:pointer;border-radius:99px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ctl .sep{width:1px;height:28px;background:var(--line);margin:0 6px}
+.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+.pl.has3d img{opacity:1}
+.pl.has3d svg{opacity:0}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 clamp(20px,3vw,40px)}
+.ideas div{border-top:1px solid var(--ink);padding:14px 0 22px}
+.ideas b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;display:flex;justify-content:space-between;gap:8px}
+.ideas b span{font-family:"Jost";font-size:16px;white-space:nowrap}
+.ideas p{font-size:15px;color:var(--mut);margin:4px 0 0}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","urdf-loader":"https://cdn.jsdelivr.net/npm/urdf-loader@0.13.1/src/URDFLoader.js"}}</script>
 </head>
 <body>
 
 <header class="hero">
- <div class="top"><span>Vandri Exo</span><nav><a href="#joze-tonka">Jože in Tonka</a><a href="#liniji">Liniji</a><a href="#lasulje">Lasulje</a><a href="#test">Salto test</a><a href="#cgp">Podoba</a></nav></div>
+ <div class="top"><span>Vandri Exo</span><nav><a href="#pomerjanje">3D</a><a href="#joze-tonka">Jože in Tonka</a><a href="#ideje">Ideje</a><a href="#liniji">Liniji</a><a href="#lasulje">Lasulje</a><a href="#test">Salto test</a><a href="#cgp">Podoba</a></nav></div>
  <div class="lm" aria-label="Znak VANDRI EXO v tekoči kovini"><svg id="lm"></svg></div>
  <div class="hb">
   <h1>Elegantno na videz. <i>Narejeno za salto.</i></h1>
   <p>Vandri Exo je zunanja plast robota: oblačila in lasulje, v katerih Jože in Tonka nastopata. Srajca in metuljček sta videti klasično, v resnici pa sta iz tankega materiala, ki diha, z odprtinami nad sklepi in motorji. Robot v njih pleše, se vrti in dela salte, pa se ne pregreje. Začnemo z Unitree G1, ki ga danes ponujamo.</p>
  </div>
 </header>
+
+<section class="band" id="pomerjanje">
+ <div class="in">
+  <h2>Pomerjanje na 3D modelu G1</h2>
+  <p style="color:var(--mut)">Uradni Unitreejev model G1, 23 sklepov. Oblačila so pripeta na sklepe, zato se premikajo z robotom. Izberi komplet in poglej, kako se obnese pri plesu in saltu. Modri vzorec so zračne cone in raztegljivi vstavki. Model zavrtiš z miško ali prstom.</p>
+  <div class="v3" id="v3d"><span class="st" id="v3s">Nalagam 3D model G1</span></div>
+  <div class="ctl" id="ctl-o"></div>
+  <div class="ctl" id="ctl-m"><button data-m="dance" aria-pressed="true">Ples</button><button data-m="flip" aria-pressed="false">Salto</button><button data-m="stand" aria-pressed="false">Mirno</button></div>
+  <p class="note">3D model: Unitree Robotics, G1 23 DOF, licenca BSD-3. Oblačila so poenostavljen prikaz kroja, ne simulacija tkanine.</p>
+ </div>
+</section>
 
 <section class="band" id="joze-tonka">
  <div class="in">
@@ -159,6 +187,23 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
   <h2>Salto test: kos gre v prodajo šele, ko ga prestane</h2>
   <div class="rules" id="rules"></div>
   <p class="note">Mere G1 so iz Unitreejeve specifikacije: 132 × 45 × 20 cm. Pred prvim krojem jih izmerimo na Jožetu in Tonki.</p>
+ </div>
+</section>
+
+<section class="band" id="ideje">
+ <div class="in">
+  <h2>Še ideje, ki jih lahko prodamo takoj</h2>
+  <div class="ideas">
+   <div><b>Dedek Mraz <span>99 €</span></b><p>Rdeča obleka z belo obrobo, kapa z odprtim temenom. December je čas, ko trgovine in podjetja najemajo največ.</p></div>
+   <div><b>Narodna noša <span>189 €</span></b><p>Gorenjska noša za Jožeta, avba za Tonko, iz tanke tkanine. Za turistične dogodke, sprejeme in Slovenijo v tujini.</p></div>
+   <div><b>Navijaški dres <span>79 €</span></b><p>Dres reprezentance s številko in imenom robota. Za tekme, navijaške cone in sponzorje.</p></div>
+   <div><b>Uniforma stranke <span>od 149 €</span></b><p>Predpasnik ali polo majica v barvah trgovine, z logotipom. Robot v trgovini je del ekipe.</p></div>
+   <div><b>Natakar <span>139 €</span></b><p>Bel suknjič, črne hlače in metuljček, za catering in gala večerje, kjer robot pozdravlja goste.</p></div>
+   <div><b>Pust in noč čarovnic <span>od 69 €</span></b><p>Kostumi za sezono: Kurent za Jožeta, za Tonko čarovnica. Mesec ali dva najemov, ki jih zdaj nimamo.</p></div>
+   <div><b>Zimska oprema <span>119 €</span></b><p>Smučarska jakna in kapa s prostim temenom za zimske sejme in smučišča. Tanka, ker robota ne grejemo, ampak oblačimo.</p></div>
+   <div><b>Poročni par <span>229 €</span></b><p>Jože v smokingu, Tonka v beli obleki do kolen. Za poročne sejme in salone.</p></div>
+  </div>
+  <p class="note">Pri vsakem kostumu ostanejo senzorji na glavi in obraz prosti, brada Dedka Mraza ne sme zakriti kamere.</p>
  </div>
 </section>
 
@@ -266,18 +311,18 @@ const legend=[
 ];
 $('legend').innerHTML=legend.map((l,i)=>`<li><span class="k">${i+1}</span><div><b>${l[0]}</b><br><span>${l[1]}</span></div></li>`).join('');
 
-const card=k=>`<article class="card"><div class="pl" style="--bgf:var(--sand2)"><svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)">${croq(k.o)}</svg></div><div class="hd"><h4>${k.n}</h4><span class="pr">${k.p}</span></div><div class="sub">${k.s}</div><ul>${k.it.map(i=>`<li><b>${i[0]}</b> <span>${i[1]}</span></li>`).join('')}</ul></article>`;
+const card=k=>`<article class="card"><div class="pl" style="--bgf:var(--sand2)"><img data-o="${k.k}" alt="${k.n} na 3D modelu G1"><svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)">${croq(k.o)}</svg></div><div class="hd"><h4>${k.n}</h4><span class="pr">${k.p}</span></div><div class="sub">${k.s}</div><ul>${k.it.map(i=>`<li><b>${i[0]}</b> <span>${i[1]}</span></li>`).join('')}</ul></article>`;
 const J=[
- {n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditelj',o:joze,it:[['Srajca','pletenina z videzom popelina, mreža'],['Metuljček','prišit na ovratnik'],['Hlače','raztegljive, mreža na kolenu']]},
- {n:'Nastop s telovnikom',p:'199 €',s:'Poroke, gala večerje',o:{...joze,vest:1},it:[['Telovnik','tanka pletenina, odprt hrbet'],['Srajca in metuljček','kot pri nastopu'],['Hlače','raztegljive']]},
- {n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',pants:1,pf:'#0b0b0c',pend:440,cap:'#0b0b0c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Kratke hlače','koleno popolnoma prosto'],['Kapa','izrez za senzor na temenu']]},
- {n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,hood:1,tf:'#d8c9b0',wide:8,pants:1,pf:'#8a7a5f',pend:430,hair:'short',hc:'#2b2118'},it:[['Pulover s kapuco','zadrga na hrbtu nad baterijo'],['Kratke hlače','raztegljive'],['Lasulja','kratka, posebej']]}
+ {k:'jozeN',n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditelj',o:joze,it:[['Srajca','pletenina z videzom popelina, mreža'],['Metuljček','prišit na ovratnik'],['Hlače','raztegljive, mreža na kolenu']]},
+ {k:'jozeV',n:'Nastop s telovnikom',p:'199 €',s:'Poroke, gala večerje',o:{...joze,vest:1},it:[['Telovnik','tanka pletenina, odprt hrbet'],['Srajca in metuljček','kot pri nastopu'],['Hlače','raztegljive']]},
+ {k:'sportJ',n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',pants:1,pf:'#0b0b0c',pend:440,cap:'#0b0b0c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Kratke hlače','koleno popolnoma prosto'],['Kapa','izrez za senzor na temenu']]},
+ {k:'casualJ',n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,hood:1,tf:'#d8c9b0',wide:8,pants:1,pf:'#8a7a5f',pend:430,hair:'short',hc:'#2b2118'},it:[['Pulover s kapuco','zadrga na hrbtu nad baterijo'],['Kratke hlače','raztegljive'],['Lasulja','kratka, posebej']]}
 ];
 const T=[
- {n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditeljica',o:tonka,it:[['Bluza','pletenina z videzom popelina, mreža'],['Pentlja','prišita na ovratnik'],['Krilo s hlačkami','nad kolenom, varno za salto']]},
- {n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',skirt:410,sf:'#0b0b0c',hair:'pony',hc:'#3a2a1c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Krilo s hlačkami','elastično'],['Lasulja s čopom','tesno spet, za salto']]},
- {n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,tee:1,tf:'#d8c9b0',skirt:415,sf:'#8a7a5f',hair:'wave',hc:'#3a2a1c'},it:[['Pletena majica','tanka, z mrežo na hrbtu'],['Krilo s hlačkami','raztegljivo'],['Lasulja','valovi do ramen']]},
- {n:'Balet',p:'249 €',s:'Oder, televizija, po meri',o:{leo:1,tutu:1,hair:'pony',hc:'#3a2a1c'},it:[['Triko','lycra, mreža na hrbtu'],['Romantični tutu','mehak til, roke proste'],['Merjenje','dve pomerjanji na robotu']]}
+ {k:'tonkaN',n:'Nastop',p:'169 €',s:'Gala, otvoritve, voditeljica',o:tonka,it:[['Bluza','pletenina z videzom popelina, mreža'],['Pentlja','prišita na ovratnik'],['Krilo s hlačkami','nad kolenom, varno za salto']]},
+ {k:'sportT',n:'Šport',p:'129 €',s:'Sejmi, tekme, promocije',o:{top:1,zip:1,tf:'#0b0b0c',skirt:410,sf:'#0b0b0c',hair:'pony',hc:'#3a2a1c',shoes:'#ffffff'},it:[['Trenirka','mreža nad rameni in ob trupu'],['Krilo s hlačkami','elastično'],['Lasulja s čopom','tesno spet, za salto']]},
+ {k:'casualT',n:'Casual',p:'109 €',s:'Trgovina, sprejem, vsak dan',o:{top:1,tee:1,tf:'#d8c9b0',skirt:415,sf:'#8a7a5f',hair:'wave',hc:'#3a2a1c'},it:[['Pletena majica','tanka, z mrežo na hrbtu'],['Krilo s hlačkami','raztegljivo'],['Lasulja','valovi do ramen']]},
+ {k:'ballet',n:'Balet',p:'249 €',s:'Oder, televizija, po meri',o:{leo:1,tutu:1,hair:'pony',hc:'#3a2a1c'},it:[['Triko','lycra, mreža na hrbtu'],['Romantični tutu','mehak til, roke proste'],['Merjenje','dve pomerjanji na robotu']]}
 ];
 $('pkj').innerHTML=J.map(card).join('');
 $('pkt').innerHTML=T.map(card).join('');
@@ -327,5 +372,16 @@ $('marks').innerHTML=
  mkb('#ffffff',tag,'Obešanka','#66625b');
 }
 </script>
+
+<script>
+{
+const outs=[['jozeN','Jože, nastop'],['jozeV','Jože, telovnik'],['sportJ','Jože, šport'],['casualJ','Jože, casual'],['tonkaN','Tonka, nastop'],['sportT','Tonka, šport'],['casualT','Tonka, casual'],['ballet','Tonka, balet']];
+const co=document.getElementById('ctl-o'),cm=document.getElementById('ctl-m');
+co.innerHTML=outs.map((o,i)=>`<button data-o="${o[0]}" aria-pressed="${i?'false':'true'}">${o[1]}</button>`).join('');
+co.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.G1)return;co.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));window.G1.setOutfit(b.dataset.o)});
+cm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.G1)return;cm.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));window.G1.setMode(b.dataset.m)});
+}
+</script>
+<script type="module" src="g1/viewer.js"></script>
 </body>
 </html>
