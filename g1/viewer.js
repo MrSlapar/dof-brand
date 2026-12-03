@@ -75,6 +75,7 @@ const add = (m, link) => {
 };
 const shorten = (a, b, s0, s1) => { const d = new THREE.Vector3().subVectors(b, a).normalize(); return [a.clone().addScaledVector(d, s0), b.clone().addScaledVector(d, -s1)]; };
 
+const ownBox = name => { const vis = robot.links[name].children.find(c => c.isURDFVisual); return new THREE.Box3().setFromObject(vis || robot.links[name]); };
 function measure() {
   const r = {};
   for (const n of ['pelvis', 'torso_link', 'left_shoulder_pitch_link', 'right_shoulder_pitch_link', 'left_elbow_link', 'right_elbow_link', 'left_wrist_roll_rubber_hand', 'right_wrist_roll_rubber_hand', 'left_hip_roll_link', 'right_hip_roll_link', 'left_knee_link', 'right_knee_link', 'left_ankle_pitch_link', 'right_ankle_pitch_link', 'left_ankle_roll_link', 'right_ankle_roll_link', 'mid360_link']) r[n] = W(n);
@@ -155,10 +156,14 @@ function build(o) {
     for (const s of ['left', 'right']) {
       const hp = R[s + '_hip_roll_link'], kn = R[s + '_knee_link'], an = R[s + '_ankle_pitch_link'];
       const L = new THREE.Vector3().subVectors(kn, hp).length();
-      if (o.legs === 'short') { const [p, q] = shorten(hp, kn, -0.03, L * 0.45); tube(p, q, 0.1, 0.092, fabric(o.pants), s + '_hip_yaw_link'); continue; }
-      const [p, q] = shorten(hp, kn, -0.03, 0.04); tube(p, q, 0.098, 0.084, fabric(o.pants), s + '_hip_yaw_link');
-      tube(kn.clone().add(new THREE.Vector3(0, 0.045, 0)), kn.clone().add(new THREE.Vector3(0, -0.045, 0)), 0.072, 0.068, meshMat(), s + '_knee_link');
-      const [p2, q2] = shorten(kn, an, 0.04, 0.02); tube(p2, q2, 0.066, 0.058, fabric(o.pants), s + '_knee_link');
+      if (o.legs === 'short') { const tb2 = ownBox(s + '_hip_yaw_link'), c2 = tb2.getCenter(new THREE.Vector3()), z2 = tb2.getSize(new THREE.Vector3()); const rT = Math.min(Math.max(z2.x, z2.z) / 2 * 1.06 + 0.008, 0.092); tube(new THREE.Vector3(c2.x, hp.y + 0.03, c2.z), new THREE.Vector3(c2.x, hp.y - L * 0.55, c2.z), rT, rT * 0.95, fabric(o.pants), s + '_hip_yaw_link'); continue; }
+      const tb2 = ownBox(s + '_hip_yaw_link'), c2 = tb2.getCenter(new THREE.Vector3()), z2 = tb2.getSize(new THREE.Vector3());
+      const rT = Math.min(Math.max(z2.x, z2.z) / 2 * 1.02 + 0.006, 0.086);
+      tube(new THREE.Vector3(c2.x, hp.y + 0.03, c2.z), new THREE.Vector3(c2.x, kn.y + 0.045, c2.z), rT, rT * 0.9, fabric(o.pants), s + '_hip_yaw_link');
+      { const kb = ownBox(s + '_knee_link'), kc = kb.getCenter(new THREE.Vector3()), ks = kb.getSize(new THREE.Vector3()); const rK = Math.max(ks.x, ks.z) / 2 * 1.08 + 0.01; tube(new THREE.Vector3(kc.x, kn.y + 0.05, kc.z), new THREE.Vector3(kc.x, kn.y - 0.05, kc.z), rK, rK, meshMat(), s + '_knee_link'); }
+      const sb = ownBox(s + '_knee_link'), sc = sb.getCenter(new THREE.Vector3()), ss = sb.getSize(new THREE.Vector3());
+      const rS = Math.max(ss.x, ss.z) / 2 * 1.05 + 0.008;
+      tube(new THREE.Vector3(sc.x, kn.y - 0.045, sc.z), new THREE.Vector3(sc.x, an.y + 0.03, sc.z), rS, rS * 0.85, fabric(o.pants), s + '_knee_link');
     }
   }
   if (o.skirt) {
